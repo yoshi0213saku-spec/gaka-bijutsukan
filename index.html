@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>画家の小さな美術館</title>
+<meta name="claude:search" content="個人の画家の作品をスマートフォンやパソコンで見てもらうための小さなオンライン美術館の試作ページ。作品一覧を分類で絞り込み、タップすると大きな絵と、描いたときの様子を画家本人の言葉で読んだり音声で聞いたりできる。アトリエ紹介と画家のプロフィールもある。ギャラリー、作品紹介サイト、ポートフォリオ。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15171c);--wall:light-dark(#eef0f3,#20232a);--ink:light-dark(#1c1d21,#eceae6);--mut:light-dark(#5d6068,#a9abb2);--ac:light-dark(#2343c9,#8fa6ff);--line:light-dark(#d9dce2,#363a44)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Shippori Mincho",serif;line-height:1.15;margin:0}
+.in{max-width:1240px;margin:0 auto;padding:0 20px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.note{font-size:13px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:#23262e radial-gradient(ellipse 60% 55% at 50% 38%,#4a4f5c 0%,#23262e 70%);color:#f3f1ec;padding:20px 0 0;text-align:center}
+.ttl{display:flex;justify-content:center;align-items:center;gap:clamp(10px,2vw,20px);margin:14px auto 4px;padding:0 16px}
+.ttl h1{margin:0;font-size:clamp(46px,11vw,92px);font-weight:800;letter-spacing:.06em;line-height:1;color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.5)}
+.ttl h1 small{display:block;font-size:.36em;letter-spacing:.5em;color:#e6c77e;margin-top:14px;padding-left:.5em}
+.seal{flex:none;width:clamp(48px,9vw,74px);height:clamp(48px,9vw,74px);background:#b8322a;color:#fbe9e2;border-radius:6px;display:grid;grid-template-columns:1fr;place-items:center;font-family:"Shippori Mincho",serif;font-weight:800;font-size:clamp(18px,3.4vw,28px);line-height:1;writing-mode:vertical-rl;box-shadow:inset 0 0 0 3px #b8322a,inset 0 0 0 5px #f1c9bf;transform:rotate(-4deg)}
+.rule{width:min(60%,320px);height:1px;margin:18px auto 0;background:linear-gradient(90deg,transparent,#e6c77e,transparent)}
+.frame{position:relative;display:block;margin:18px auto 0;width:min(94%,780px);border:0;cursor:zoom-in;padding:clamp(7px,1.6vw,12px);background:linear-gradient(135deg,#4e3410,#c9a04a 14%,#fff0b6 26%,#a77a2a 40%,#e7c56e 55%,#7a5418 72%,#d9b45e 86%,#5a3c12);box-shadow:0 26px 54px rgba(0,0,0,.65),inset 0 0 0 1px #2e1e06,inset 2px 3px 2px rgba(255,248,210,.7),inset -2px -3px 4px rgba(40,24,4,.7)}
+.frame .fc{display:block;border:clamp(14px,3.4vw,26px) solid #b98b33;border-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22144%22 height=%22144%22 viewBox=%220 0 144 144%22%3E %3Cdefs%3E%3ClinearGradient id=%22b%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23e8c873%22/%3E%3Cstop offset=%22.45%22 stop-color=%22%23b98b33%22/%3E%3Cstop offset=%221%22 stop-color=%22%236e4b16%22/%3E%3C/linearGradient%3E %3Csymbol id=%22s%22 width=%2264%22 height=%2240%22%3E%3Cg%3E %3Crect width=%2264%22 height=%2240%22 fill=%22url(%23b)%22/%3E %3Cpath d=%22M0 20c8-13 24-13 32 0s24 13 32 0%22 fill=%22none%22 stroke=%22%234a300c%22 stroke-width=%223%22 opacity=%22.55%22 transform=%22translate(0,2)%22/%3E %3Cpath d=%22M0 20c8-13 24-13 32 0s24 13 32 0%22 fill=%22none%22 stroke=%22%23fff3c8%22 stroke-width=%223.2%22/%3E %3Cpath d=%22M16 11c-5 0-7 6-2 7s5-3 2-4M48 29c5 0 7-6 2-7s-5 3-2 4%22 fill=%22none%22 stroke=%22%235a3a10%22 stroke-width=%222.4%22 opacity=%22.6%22 transform=%22translate(.8,1.6)%22/%3E %3Cpath d=%22M16 11c-5 0-7 6-2 7s5-3 2-4M48 29c5 0 7-6 2-7s-5 3-2 4%22 fill=%22none%22 stroke=%22%23fff1c2%22 stroke-width=%222.2%22/%3E %3Cpath d=%22M6 32q4-7 8 0q-4 3-8 0zM40 8q4 7 8 0q-4-3-8 0z%22 fill=%22%23f0d488%22 stroke=%22%235a3a10%22 stroke-width=%22.8%22/%3E %3Crect y=%220%22 width=%2264%22 height=%223%22 fill=%22%23fff4c9%22 opacity=%22.8%22/%3E%3Crect y=%2237%22 width=%2264%22 height=%223%22 fill=%22%233a2506%22 opacity=%22.8%22/%3E %3C/g%3E%3C/symbol%3E%3Csymbol id=%22c%22 width=%2240%22 height=%2240%22%3E%3Cg%3E%3Crect width=%2240%22 height=%2240%22 fill=%22url(%23b)%22/%3E%3Crect width=%2240%22 height=%223%22 fill=%22%23fff4c9%22 opacity=%22.8%22/%3E%3Crect width=%223%22 height=%2240%22 fill=%22%23fff4c9%22 opacity=%22.8%22/%3E%3C/g%3E%3C/symbol%3E%3C/defs%3E %3Cuse href=%22%23s%22 x=%2240%22 y=%220%22/%3E %3Cuse href=%22%23s%22 x=%2240%22 y=%220%22 transform=%22rotate(180 72 72)%22/%3E %3Cuse href=%22%23s%22 x=%2240%22 y=%220%22 transform=%22rotate(90 72 72)%22/%3E %3Cuse href=%22%23s%22 x=%2240%22 y=%220%22 transform=%22rotate(-90 72 72)%22/%3E %3Cuse href=%22%23c%22 x=%220%22 y=%220%22/%3E%3Cuse href=%22%23c%22 x=%220%22 y=%220%22 transform=%22rotate(90 72 72)%22/%3E%3Cuse href=%22%23c%22 x=%220%22 y=%220%22 transform=%22rotate(180 72 72)%22/%3E%3Cuse href=%22%23c%22 x=%220%22 y=%220%22 transform=%22rotate(270 72 72)%22/%3E %3C/svg%3E") 40 round;box-shadow:inset 0 0 0 1px #3b2708}
+.frame .fi{display:block;padding:clamp(4px,1vw,7px);background:radial-gradient(circle at 40% 35%,#fff4cc 0 18%,#c99c42 40%,#5e3f10 70%,#8a6322 72%) 0 0/9px 9px;box-shadow:0 0 0 2px #3b2708,0 0 0 4px #d7b25c,0 0 0 5px #4a300c}
+.frame .mat{display:block;background:#f4f0e6;padding:clamp(10px,3vw,26px);box-shadow:inset 0 3px 8px rgba(0,0,0,.35),inset 0 0 0 1px #d8d0bc}
+.frame .mat img{box-shadow:0 0 0 1px #c9bfa6,0 2px 4px rgba(0,0,0,.25)}
+.frame .cn{position:absolute;width:clamp(30px,6vw,50px);aspect-ratio:1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.4' cy='.35'%3E%3Cstop offset='0' stop-color='%23fff6d0'/%3E%3Cstop offset='.5' stop-color='%23d7ae55'/%3E%3Cstop offset='1' stop-color='%23664210'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cg fill='url(%23g)' stroke='%234a300c' stroke-width='1'%3E%3Cpath d='M30 2c6 8 6 14 0 20c-6-6-6-12 0-20zM30 58c6-8 6-14 0-20c-6 6-6 12 0 20zM2 30c8-6 14-6 20 0c-6 6-12 6-20 0zM58 30c-8-6-14-6-20 0c6 6 12 6 20 0z'/%3E%3Cpath d='M10 10c9 2 13 6 12 12c-6 1-10-3-12-12zM50 10c-9 2-13 6-12 12c6 1 10-3 12-12zM10 50c9-2 13-6 12-12c-6-1-10 3-12 12zM50 50c-9-2-13-6-12-12c6-1 10 3 12 12z'/%3E%3Ccircle cx='30' cy='30' r='9'/%3E%3C/g%3E%3Ccircle cx='27' cy='27' r='3' fill='%23fffbe6'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(1px 2px 2px rgba(0,0,0,.6))}
+.cn.a{top:-4px;left:-4px}.cn.b{top:-4px;right:-4px}.cn.c{bottom:-4px;left:-4px}.cn.d{bottom:-4px;right:-4px}
+.frame img{display:block;width:100%;height:auto;aspect-ratio:4/3}
+#heroPic{transition:opacity .5s}#heroPic.fade{opacity:0}
+.why{max-width:32em;margin:12px auto 0;padding:0 20px;font-size:15px;color:#c9ccd3;min-height:3.4em}
+.hnext{margin-top:8px;border:1px solid #6a6f7c;background:transparent;color:#fff;border-radius:999px;padding:8px 20px;min-height:44px}
+.auto{margin:10px auto 0;font-size:13px;color:#b9bcc5;display:grid;justify-items:center;gap:6px}
+.plate{display:inline-block;margin:16px 0 0;background:#d9c38a;color:#3a2f1a;font-size:13px;padding:4px 14px;font-family:"Shippori Mincho",serif}
+.top h2{font-size:clamp(28px,5vw,40px);font-weight:800;margin-top:26px}
+.top .by{margin:10px 0 0;font-size:18px;color:#d6d8de}
+.quote{max-width:34em;margin:26px auto 0;padding:0 20px;font-family:"Shippori Mincho",serif;font-size:clamp(19px,2.6vw,24px);line-height:1.8}
+.quote small{display:block;font-size:14px;color:#b9bcc5;margin-top:6px;font-family:"Zen Kaku Gothic New",sans-serif}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:720px;margin:32px auto 0;border-top:1px solid #444956;border-bottom:1px solid #444956}
+.nums div{padding:16px 6px}
+.nums div+div{border-left:1px solid #444956}
+.nums b{display:block;font-family:"Shippori Mincho",serif;font-size:clamp(30px,5vw,42px);line-height:1;color:#e6c77e}
+.nums span{font-size:13px;color:#c3c6ce}
+.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:28px 20px 30px;margin-top:6px}
+.strip button{flex:0 0 min(42vw,200px);scroll-snap-align:start;border:0;background:#f6f3ec;padding:8px;box-shadow:0 6px 16px rgba(0,0,0,.4)}
+.strip img{display:block;width:100%;height:auto}
+.top .note{color:#9da1ab;padding-bottom:20px}
+.nav{display:flex;gap:6px 22px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.nav a{color:#fff;font-weight:700;text-decoration:none;padding:10px 4px;border-bottom:2px solid #e6c77e}
+.awb{background:var(--wall);padding:40px 0}
+.awb h2{font-size:clamp(26px,4vw,34px);margin-bottom:16px}
+.aw{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.aw button{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;width:100%;border:1px solid var(--line);background:var(--bg);padding:12px;text-align:start;min-height:48px}
+.aw .th{width:84px}
+.aw .th img{display:block;width:100%;height:auto}
+.aw .md{display:inline-block;background:#c9a13b;color:#fff;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px}
+.aw .md.s{background:#8e9aa6}
+.aw b{display:block;font-size:15px;margin-top:4px}
+.aw small{color:var(--mut);font-size:13px}
+</style>
+<header class="top">
+ <div class="ttl"><h1>山田春雄<small>作品館</small></h1><span class="seal" aria-hidden="true">春雄</span></div>
+ <div class="rule"></div>
+ <button class="frame" id="heroBtn" aria-label="この絵を大きく見る"><span class="fc"><span class="fi"><span class="mat" id="heroPic"></span></span></span><span class="cn a"></span><span class="cn b"></span><span class="cn c"></span><span class="cn d"></span></button>
+ <div class="plate"><span id="heroCap"></span></div>
+ <div class="auto" id="auto"><span id="autoTx">10秒ほどで次の絵に変わります</span></div>
+ <p class="why" id="heroWhy"></p>
+ <button class="hnext" id="bHeroNext">別の絵を見る ↻</button>
+ <h2>野の光をえがく</h2>
+ <div class="by">八ヶ岳のふもとで四十年、季節の光を追いかけて</div>
+ <p class="quote">「光は毎日ちがう。だから同じ山を、何度でも描きたくなるんです。」<small>―― 山田 春雄</small></p>
+ <div class="nums"><div><b>40</b><span>描きつづけた年</span></div><div><b>300</b><span>描いた作品（約）</span></div><div><b id="awN">4</b><span>受賞・入選</span></div></div>
+ <div class="nav"><a href="#works">作品を見る</a><a href="#awards">受賞作品</a><a href="#atelier">アトリエ</a><a href="#artist">画家について</a></div>
+ <div class="strip" id="strip" aria-label="作品の一部"></div>
+ <p class="note">※参考例です。画家名・文章・受賞歴は架空のもので、絵はClaudeで描いた見本です</p>
+</header>
+<section class="awb" id="awards">
+ <div class="in">
+  <h2>おもな受賞</h2>
+  <ul class="aw" id="aw"></ul>
+ </div>
+</section>
+
+<style>
+.works{padding:44px 0}
+.works h2{font-size:clamp(28px,4vw,38px)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 24px}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:9px 18px;min-height:44px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:26px 20px}
+.card{border:0;background:none;padding:0;text-align:start}
+.card .fr{background:var(--wall);padding:12px;transition:transform .2s}
+.card:hover .fr{transform:translateY(-3px)}
+.card img{display:block;width:100%;height:auto;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.card b{display:block;margin-top:10px;font-family:"Shippori Mincho",serif;font-size:18px}
+.card span{font-size:14px;color:var(--mut)}
+.card .fr{position:relative}
+.badge{position:absolute;top:18px;left:18px;background:#c9a13b;color:#fff;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.prize{display:inline-block;background:#c9a13b;color:#fff;font-weight:700;font-size:14px;padding:4px 12px;border-radius:999px;margin-bottom:14px}
+</style>
+<section class="works" id="works">
+ <div class="in">
+  <h2>作品</h2>
+  <div class="chips" id="chips" role="group" aria-label="分類で絞り込む"></div>
+  <div class="grid" id="grid"></div>
+ </div>
+</section>
+
+<style>
+.atel{background:#2b3140;color:#f1efe9;padding:52px 0}
+.atel .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:36px;align-items:center}
+.atel h2{font-size:clamp(28px,4vw,38px);margin-bottom:16px}
+.atel p{color:#d4d6dd}
+.atel ul{padding-left:1.2em;color:#d4d6dd}
+.atel img{width:100%;height:auto;display:block}
+@media(max-width:760px){.atel .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="atel" id="atelier">
+ <div class="in">
+  <div id="studioPic"></div>
+  <div>
+   <h2>アトリエのこと</h2>
+   <p>母屋の裏の古い蚕室を直して、アトリエにしています。北向きの窓からは一日じゅう同じやわらかい光が入るので、色が狂いません。</p>
+   <p>冬は薪ストーブを焚き、絵の具が固まらないよう気をつけながら描きます。窓の外の柿の木は、もう何度描いたかわかりません。</p>
+   <ul><li>おもな画材：油彩、透明水彩</li><li>描く時間：朝の二時間と、夕方の一時間</li><li>好きな季節：雪どけの三月</li></ul>
+  </div>
+ </div>
+</section>
+
+<style>
+.artist{padding:52px 0}
+.artist .in{max-width:760px}
+.artist h2{font-size:clamp(28px,4vw,38px);margin-bottom:16px}
+.tl{list-style:none;padding:0;margin:20px 0 0;border-left:3px solid var(--ac)}
+.tl li{padding:6px 0 6px 18px}
+.tl b{display:inline-block;width:5.5em;color:var(--ac)}
+.foot{background:var(--wall);padding:28px 0;font-size:14px;color:var(--mut)}
+</style>
+<section class="artist" id="artist">
+ <div class="in">
+  <h2>画家について</h2>
+  <p>昭和二十五年、南佐久の農家に生まれる。若いころは家業を手伝いながら独学で絵を始め、仕事の合間に野山へ出かけては写生を重ねてきました。展覧会に出したことはほとんどなく、描いた絵の多くは家の納屋で眠っています。</p>
+  <ul class="tl">
+   <li><b>1972年</b>初めて油絵の道具を買う</li>
+   <li><b>1990年</b>アトリエを構える</li>
+   <li><b>2015年</b>地区の公民館で小さな展示</li>
+   <li><b>2026年</b>この作品館を開く</li>
+  </ul>
+ </div>
+</section>
+<footer class="foot"><div class="in">参考例（架空の画家と、Claudeで描いた見本の絵で構成しています）</div></footer>
+
+<style>
+.dlg{position:fixed;inset:0;background:var(--bg);z-index:10;display:none;overflow-y:auto}
+.dlg.on{display:block}
+.bar{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;background:var(--bg);border-bottom:1px solid var(--line);z-index:2}
+.bar button{min-height:44px;min-width:44px;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:0 14px}
+.view{background:var(--wall);padding:20px;overflow:auto;cursor:zoom-in}
+.view img{display:block;width:100%;max-width:900px;height:auto;margin:0 auto;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.view.zoom{cursor:zoom-out}.view.zoom img{width:220%;max-width:none}
+.body{max-width:760px;margin:0 auto;padding:22px 20px 60px}
+.body h3{font-size:clamp(26px,4vw,34px)}
+.meta{color:var(--mut);margin:8px 0 18px;font-size:15px}
+.voice{display:flex;align-items:center;gap:10px;border:0;background:var(--ac);color:#fff;border-radius:999px;padding:10px 22px;min-height:48px;font-weight:700}
+.words{margin-top:20px;border-left:3px solid var(--line);padding-left:16px}
+.words p{margin:0 0 1em}
+</style>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dT">
+ <div class="bar">
+  <button id="bClose">← 一覧へ</button>
+  <div><button id="bPrev" aria-label="前の作品">‹</button> <button id="bNext" aria-label="次の作品">›</button></div>
+ </div>
+ <div class="view" id="view" title="タップで拡大"></div>
+ <div class="body">
+  <h3 id="dT"></h3>
+  <div class="meta" id="dM"></div>
+  <div id="dA"></div>
+  <button class="voice" id="bVoice">▶ 画家の声で聞く</button>
+  <div class="note" style="margin-top:6px">試作では機械の音声で読み上げます。本番はご本人の録音に差しかえます。</div>
+  <div class="words" id="dW"></div>
+ </div>
+</div>
+
+<script>
+{
+const W=[
+ {t:"雪どけの八ヶ岳",y:2019,m:"油彩",s:"F20号",c:"山の風景",p:{k:"mt",sky:["#9fc3e6","#f3e8d4"],r:["#6d7fa3","#4b5d7d","#3b4a3c"],snow:1,sun:"#fff6d8"},w:["三月の終わり、田んぼの雪がまだらに残るころに描きました。山の雪はまだ白いのに、手前の土はもう黒く湿っていて、その差がおもしろくてね。","朝七時、霜が溶ける前の一時間で下描きをして、残りは家で仕上げました。"]},
+ {t:"夕焼けの御座山",y:2021,m:"油彩",s:"F15号",c:"山の風景",p:{k:"mt",sky:["#e9875a","#f7d39a"],r:["#7a4b5c","#4a3346","#2c2233"],sun:"#ffe2a8"},w:["秋の稲刈りが終わった日の夕方です。軽トラックの荷台に座って、空の色が変わっていくのを三十分ほど眺めていました。","赤が強すぎると嘘っぽくなるので、山の影には少し青を混ぜています。"]},
+ {t:"千曲川の朝霧",y:2017,m:"透明水彩",s:"F8号",c:"山の風景",p:{k:"mt",sky:["#d9dfe3","#eef0ee"],r:["#a7b4b8","#8b9ba0","#62786f"],river:1},w:["川沿いの道を散歩していると、霧が山の裾だけに残っていました。水彩のにじみがちょうど霧に合うので、この日は水彩を選びました。"]},
+ {t:"庭のあじさい",y:2020,m:"油彩",s:"F6号",c:"花",p:{k:"fl",bg:"#3f5a52",f:["#7d8fd6","#a3b1ec","#c8a6d8"]},w:["梅雨の晴れ間、妻が育てたあじさいです。雨上がりで葉がぬれて光っていて、急いで絵の具を出しました。"]},
+ {t:"ひまわりと山羊小屋",y:2022,m:"油彩",s:"F10号",c:"花",p:{k:"fl",bg:"#7fa3c9",f:["#f2b91c","#e8a012","#f7cf4a"]},w:["となりの家の山羊小屋の前に、毎年ひまわりが咲きます。山羊は描いているあいだ、ずっとこちらを見ていました。"]},
+ {t:"山桜",y:2016,m:"透明水彩",s:"F8号",c:"花",p:{k:"fl",bg:"#dfe6ee",f:["#f2c6cf","#f7dde2","#e9aebb"]},w:["峠の途中に一本だけある山桜です。毎年見に行きますが、描けたのはこの年だけでした。"]},
+ {t:"刈り入れの日",y:2018,m:"油彩",s:"F12号",c:"里の暮らし",p:{k:"vl",sky:["#b8d3ea","#eef2f0"],field:"#d6a84a",roof:"#5a4a42"},w:["親戚が集まって稲を刈った日です。はぜ掛けの列が並ぶ様子は、今ではずいぶん少なくなりました。"]},
+ {t:"雪の集落",y:2023,m:"油彩",s:"F15号",c:"里の暮らし",p:{k:"vl",sky:["#c9d2dd","#eef1f4"],field:"#f4f6f8",roof:"#6b4a3a",snow:1},w:["大雪の翌朝、屋根の雪下ろしの合間に描きました。煙突から上がる煙だけが動いていて、とても静かでした。"]},
+ {t:"夏の縁側",y:2024,m:"透明水彩",s:"F6号",c:"里の暮らし",p:{k:"vl",sky:["#8fc0e8","#e8f3f8"],field:"#7ba65a",roof:"#4f5b66"},w:["孫たちが帰ってきた夏の昼下がり。縁側にすいかが並んでいて、それだけで夏の絵になると思いました。"]}
+];
+W[0].a={n:"◯◯県美術展覧会",r:"大賞",y:2019,g:1};
+W[1].a={n:"◯◯市民美術展",r:"市長賞",y:2021,g:1};
+W[6].a={n:"◯◯新聞社 写生画コンクール",r:"優秀賞",y:2018,g:0};
+W[7].a={n:"◯◯地方美術展",r:"入選",y:2023,g:0};
+const CATS=["すべて",...new Set(W.map(x=>x.c))];
+let cat="すべて",cur=0,list=W;
+const $=i=>document.getElementById(i);
+const FILES=["01-yukidoke-yatsugatake","02-yuyake-ogurasan","03-chikumagawa-asagiri","04-niwa-ajisai","05-himawari-yagigoya","06-yamazakura","07-kariire","08-yuki-shuraku","09-natsu-engawa"];
+W.forEach((x,i)=>x.f=FILES[i]);
+function pic(x,big){return big?`<img src="images/${x.f}.jpg" width="1200" height="900" alt="${x.t}">`:`<img src="images/thumb-${x.f}.jpg" width="480" height="360" alt="${x.t}" loading="lazy">`}
+function chips(){$("chips").innerHTML=CATS.map(c=>`<button class="chip" aria-pressed="${c===cat}" data-c="${c}">${c}</button>`).join("")}
+function grid(){list=cat==="すべて"?W:W.filter(x=>x.c===cat);$("grid").innerHTML=list.map((x,i)=>`<button class="card" data-i="${i}"><div class="fr">${pic(x,0)}${x.a?`<span class="badge">${x.a.r}</span>`:""}</div><b>${x.t}</b><span>${x.y}年・${x.m}</span></button>`).join("")}
+function open(i){stop();cur=(i+list.length)%list.length;const x=list[cur];$("view").innerHTML=pic(x,1);$("view").classList.remove("zoom");$("dT").textContent=x.t;$("dM").textContent=`${x.y}年　${x.m}　${x.s}　｜　${x.c}`;$("dA").innerHTML=x.a?`<span class="prize">${x.a.y}年　${x.a.n}　${x.a.r}</span>`:"";$("dW").innerHTML="";x.w.forEach(t=>{const p=document.createElement("p");p.textContent=t;$("dW").append(p)});$("dlg").classList.add("on");document.body.style.overflow="hidden";$("dlg").scrollTop=0;$("bClose").focus()}
+function close(){stop();$("dlg").classList.remove("on");document.body.style.overflow=""}
+let talking=false;
+function stop(){try{speechSynthesis.cancel()}catch(e){}talking=false;$("bVoice").textContent="▶ 画家の声で聞く"}
+$("bVoice").onclick=()=>{if(talking){stop();return}try{const u=new SpeechSynthesisUtterance(list[cur].w.join(""));u.lang="ja-JP";u.rate=.9;u.onend=stop;speechSynthesis.speak(u);talking=true;$("bVoice").textContent="■ 止める"}catch(e){$("bVoice").textContent="この端末では読み上げできません"}};
+$("chips").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;cat=b.dataset.c;chips();grid()};
+$("grid").onclick=e=>{const b=e.target.closest(".card");if(b)open(+b.dataset.i)};
+$("bClose").onclick=close;$("bPrev").onclick=()=>open(cur-1);$("bNext").onclick=()=>open(cur+1);
+$("view").onclick=()=>$("view").classList.toggle("zoom");
+addEventListener("keydown",e=>{if(!$("dlg").classList.contains("on"))return;if(e.key==="Escape")close();if(e.key==="ArrowLeft")open(cur-1);if(e.key==="ArrowRight")open(cur+1)});
+let hi=Math.floor(Math.random()*W.length),htm=null;
+const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function showHero(i){hi=i;const x=W[i],hp=$("heroPic");hp.classList.add("fade");setTimeout(()=>{hp.innerHTML=pic(x,1);$("heroCap").textContent=`『${x.t}』${x.y}年`;$("heroWhy").textContent=x.w[0];hp.classList.remove("fade")},still?0:500)}
+function nextHero(){let j;do{j=Math.floor(Math.random()*W.length)}while(W.length>1&&j===hi);showHero(j)}
+function timer(){clearInterval(htm);if(!still)htm=setInterval(()=>{if(!document.hidden&&!$("dlg").classList.contains("on"))nextHero()},10000)}
+if(still){$("autoTx").textContent="「別の絵を見る」で次の絵に変わります"}
+$("heroPic").innerHTML=pic(W[hi],1);$("heroCap").textContent=`『${W[hi].t}』${W[hi].y}年`;$("heroWhy").textContent=W[hi].w[0];timer();
+$("bHeroNext").onclick=()=>{nextHero();timer()};
+$("strip").innerHTML=W.map((x,i)=>`<button data-i="${i}" aria-label="${x.t}">${pic(x,0)}</button>`).join("");
+$("strip").onclick=e=>{const b=e.target.closest("button");if(!b)return;cat="すべて";chips();grid();open(+b.dataset.i)};
+$("heroBtn").onclick=()=>{cat="すべて";chips();grid();open(hi)};
+$("studioPic").innerHTML=`<img src="images/10-atelier.jpg" width="1200" height="900" alt="アトリエの様子" loading="lazy">`;
+const AW=W.filter(x=>x.a).sort((p,q)=>q.a.y-p.a.y);$("awN").textContent=AW.length;
+$("aw").innerHTML=AW.map(x=>`<li><button data-t="${x.t}"><span class="th">${pic(x,0)}</span><span><span class="md${x.a.g?"":" s"}">${x.a.r}</span><b>${x.a.n}</b><small>${x.a.y}年　『${x.t}』</small></span></button></li>`).join("");
+$("aw").onclick=e=>{const b=e.target.closest("button");if(!b)return;cat="すべて";chips();grid();open(W.findIndex(x=>x.t===b.dataset.t))};
+chips();grid();
+}
+</script>
+</body>
+</html>
